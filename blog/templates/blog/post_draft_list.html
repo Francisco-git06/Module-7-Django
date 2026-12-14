@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>My Draft Posts</h2>
+
+    {% for post in posts %}
+        <article class="post">
+            <p>{{ post.created_date }}</p>
+
+            <h2>
+                <a href="{% url 'post_edit' pk=post.pk %}">
+                    {{ post.title }}
+                </a>
+            </h2>
+
+            <p>{{ post.text|linebreaksbr }}</p>
+
+            <form method="POST" action="{% url 'post_publish' pk=post.pk %}">
+                {% csrf_token %}
+                <button type="submit">Publish</button>
+            </form>
+        </article>
+    {% empty %}
+        <p>No draft posts yet.</p>
+    {% endfor %}
+{% endblock %}
